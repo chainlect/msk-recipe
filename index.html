@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>わたしのレシピ帳 | おうちで作れる定番レシピ</title>
+<meta name="description" content="平日も週末も、家で作りたくなる定番レシピをまとめた小さなレシピ帳。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ================================
+     Design Tokens
+     ================================ */
+  :root {
+    --bg: #fffaf5;
+    --surface: #ffffff;
+    --surface-2: #fff4ec;
+    --ink: #2a221c;
+    --ink-soft: #706357;
+    --ink-mute: #a39789;
+    --border: #f0e4d4;
+    --border-soft: #f7ecdf;
+
+    --primary: #ff6b35;
+    --primary-deep: #e8541e;
+    --primary-soft: #ffe4d6;
+    --pink: #ff4d6d;
+    --pink-soft: #ffe0e8;
+    --yellow: #ffc23b;
+    --green: #58c27d;
+    --blue: #4aa3df;
+    --gray-bg: #f5f0ea;
+
+    --rounded: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+    --sans: "Noto Sans JP", "M PLUS Rounded 1c", sans-serif;
+
+    --shadow-sm: 0 1px 2px rgba(42,34,28,.06), 0 2px 6px rgba(42,34,28,.04);
+    --shadow-md: 0 4px 12px rgba(42,34,28,.08), 0 2px 4px rgba(42,34,28,.04);
+    --shadow-lg: 0 12px 28px rgba(42,34,28,.12), 0 4px 10px rgba(42,34,28,.06);
+
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+
+  /* ================================
+     Reset
+     ================================ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "palt" 1;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
+  img { display: block; max-width: 100%; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+
+  /* ================================
+     Header
+     ================================ */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,250,245,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+    color: #fff;
+    border-radius: 50%;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(255,107,53,.35);
+  }
+  .search-bar {
+    flex: 1;
+    max-width: 480px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 10px 14px 10px 42px;
+    font: 15px var(--sans);
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    outline: none;
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .search-bar input::placeholder { color: var(--ink-mute); }
+  .search-bar input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+  .search-bar svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--ink-mute);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    transition: all 0.15s;
+    position: relative;
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--rounded);
+  }
+
+  /* ================================
+     Hero Banner
+     ================================ */
+  .hero {
+    max-width: 1120px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+  }
+  .hero-inner {
+    position: relative;
+    background: linear-gradient(120deg, #ff8a5c 0%, #ff6b35 55%, #ff4d6d 100%);
+    border-radius: var(--radius-xl);
+    padding: 32px 36px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(255,107,53,.25);
+  }
+  .hero-inner::before {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner::after {
+    content: "";
+    position: absolute;
+    left: -40px;
+    bottom: -80px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.22);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-family: var(--rounded);
+  }
+  .hero h1 {
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: clamp(22px, 3.8vw, 32px);
+    line-height: 1.3;
+    margin: 0 0 6px;
+    letter-spacing: 0.01em;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.7;
+  }
+  .hero-emoji {
+    position: relative;
+    z-index: 1;
+    font-size: 88px;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+    transform: rotate(-6deg);
+  }
+
+  /* ================================
+     Section
+     ================================ */
+  .section {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 20px 0;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .section-title {
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+  .section-title .deco {
+    display: inline-block;
+    width: 6px;
+    height: 22px;
+    background: var(--primary);
+    border-radius: 3px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+
+  /* ================================
+     Categories (horizontal scroll)
+     ================================ */
+  .categories {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
+  }
+  .categories::-webkit-scrollbar { display: none; }
+  .category {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 72px;
+    transition: transform 0.15s;
+  }
+  .category:hover { transform: translateY(-2px); }
+  .category .icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    transition: all 0.15s;
+    box-shadow: var(--shadow-sm);
+  }
+  .category.active .icon {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255,107,53,.4);
+  }
+  .category.active .icon { filter: brightness(1.05); }
+  .category .label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    font-family: var(--rounded);
+  }
+  .category.active .label { color: var(--primary-deep); }
+
+  /* ================================
+     Ranking section
+     ================================ */
+  .ranking {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .rank-card {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .rank-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .rank-cover {
+    aspect-ratio: 16 / 10;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .rank-emoji { font-size: 70px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18)); }
+  .rank-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 15px;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .rank-badge.n1 { background: linear-gradient(135deg, #ffd94d, #f5a623); }
+  .rank-badge.n2 { background: linear-gradient(135deg, #d9d9d9, #a8a8a8); }
+  .rank-badge.n3 { background: linear-gradient(135deg, #e6a66b, #b87333); }
+  .rank-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .rank-body h3 {
+    font-family: var(--rounded);
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.4;
+  }
+  .rank-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: auto;
+  }
+  .rank-meta .star { color: var(--yellow); }
+
+  /* ================================
+     Filters
+     ================================ */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .filters button {
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    transition: all 0.15s;
+    font-family: var(--rounded);
+  }
+  .filters button:hover { border-color: var(--primary); color: var(--primary-deep); }
+  .filters button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* ================================
+     Recipe Grid
+     ================================ */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .recipe-card {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.5s ease backwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .recipe-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .recipe-card.hidden { display: none; }
+
+  .recipe-cover {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .recipe-emoji {
+    font-size: 76px;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18));
+    transition: transform 0.3s;
+  }
+  .recipe-card:hover .recipe-emoji { transform: scale(1.08) rotate(-4deg); }
+
+  .time-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(42,34,28,0.85);
+    color: #fff;
+    font-family: var(--rounded);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    backdrop-filter: blur(4px);
+  }
+  .tag-badge {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--rounded);
+    font-weight: 700;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(255,107,53,.35);
+  }
+  .tag-badge.easy { background: var(--green); box-shadow: 0 2px 6px rgba(88,194,125,.35); }
+  .tag-badge.hit { background: var(--pink); box-shadow: 0 2px 6px rgba(255,77,109,.35); }
+
+  .heart-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-mute);
+    transition: all 0.15s;
+    z-index: 2;
+  }
+  .heart-btn:hover { background: #fff; color: var(--pink); transform: scale(1.1); }
+  .heart-btn.saved { background: var(--pink); color: #fff; }
+  .heart-btn.saved:hover { background: var(--pink); }
+  .heart-btn svg { width: 18px; height: 18px; }
+
+  .recipe-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .recipe-body h3 {
+    font-family: var(--rounded);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .recipe-body .intro {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .recipe-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    margin-top: auto;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+  }
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink-soft);
+    font-weight: 700;
+    font-family: var(--rounded);
+  }
+  .rating .star { color: var(--yellow); font-size: 14px; }
+  .tsukurepo {
+    color: var(--ink-mute);
+    font-family: var(--rounded);
+    font-weight: 500;
+  }
+
+  /* ================================
+     Recipe Detail (expand)
+     ================================ */
+  .detail {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s ease;
+    margin-top: 0;
+  }
+  .detail.open { grid-template-rows: 1fr; margin-top: 4px; }
+  .detail > .detail-inner {
+    overflow: hidden;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .detail.open > .detail-inner {
+    box-shadow: var(--shadow-md);
+  }
+  .detail-content {
+    padding: 0 28px;
+    max-height: 0;
+    transition: max-height 0.5s ease, padding 0.5s ease;
+  }
+  .detail.open .detail-content {
+    padding: 24px 28px 28px;
+    max-height: 3000px;
+  }
+
+  .detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .detail-head h2 {
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 22px;
+    margin: 0 0 6px;
+    line-height: 1.3;
+  }
+  .detail-head .detail-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-family: var(--rounded);
+    font-weight: 500;
+    flex-wrap: wrap;
+  }
+  .detail-head .detail-meta .star { color: var(--yellow); }
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gray-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .close-btn:hover { background: var(--primary-soft); color: var(--primary-deep); }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 32px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .section-label h4 {
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 16px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .servings {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 999px;
+    font-family: var(--rounded);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .servings button {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--primary-deep);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.1s;
+  }
+  .servings button:hover { background: var(--primary); color: #fff; }
+  .servings button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .servings .num { min-width: 50px; text-align: center; color: var(--ink); }
+
+  .ingredients li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .ingredients li::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .ingredients li:hover::before { border-color: var(--primary); }
+  .ingredients li.checked::before {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+  .ingredients li .name {
+    flex: 1;
+    font-weight: 500;
+  }
+  .ingredients li .qty {
+    font-family: var(--rounded);
+    font-weight: 700;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .ingredients li.checked .name,
+  .ingredients li.checked .qty {
+    color: var(--ink-mute);
+    text-decoration: line-through;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-text { padding-top: 3px; }
+
+  .memo {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #fff9ec;
+    border: 1px dashed #f5c764;
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .memo strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--primary-deep);
+    font-family: var(--rounded);
+    font-weight: 800;
+    margin-right: 6px;
+  }
+
+  .cta-row {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cta {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 15px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .cta-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255,107,53,.35);
+  }
+  .cta-primary:hover { background: var(--primary-deep); transform: translateY(-1px); }
+  .cta-primary.done { background: var(--green); box-shadow: 0 4px 12px rgba(88,194,125,.35); }
+  .cta-secondary {
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  .cta-secondary:hover { border-color: var(--primary); color: var(--primary-deep); }
+
+  /* ================================
+     Empty state
+     ================================ */
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-mute);
+    display: none;
+  }
+  .empty.show { display: block; }
+  .empty .big { font-size: 64px; margin-bottom: 12px; }
+  .empty h3 {
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .empty p { font-size: 13px; margin: 0; }
+
+  /* ================================
+     Footer
+     ================================ */
+  .footer {
+    margin-top: 60px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 20px 28px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-top h4 {
+    font-family: var(--rounded);
+    font-weight: 800;
+    font-size: 14px;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .footer-top p, .footer-top li {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    margin: 0;
+  }
+  .footer-bottom {
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+
+  /* ================================
+     Responsive
+     ================================ */
+  @media (max-width: 900px) {
+    .ranking { grid-template-columns: 1fr; }
+    .recipe-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .detail-grid { grid-template-columns: 1fr; gap: 24px; }
+    .hero-inner { padding: 24px 24px; grid-template-columns: 1fr auto; }
+    .hero-emoji { font-size: 64px; }
+    .footer-top { grid-template-columns: 1fr; gap: 20px; }
+    .footer-bottom { flex-direction: column; gap: 6px; }
+    .section { padding-top: 28px; }
+    .detail-content { padding: 0 20px; }
+    .detail.open .detail-content { padding: 20px 20px 24px; }
+  }
+
+  @media (max-width: 560px) {
+    .header-inner { padding: 10px 14px; gap: 10px; }
+    .logo { font-size: 16px; }
+    .logo-icon { width: 32px; height: 32px; font-size: 16px; }
+    .search-bar input { padding: 9px 14px 9px 38px; font-size: 14px; }
+    .search-bar svg { left: 12px; }
+    .section { padding: 24px 14px 0; }
+    .hero { padding: 0 14px; margin-top: 14px; }
+    .hero-inner { padding: 22px 20px; }
+    .hero h1 { font-size: 19px; }
+    .hero p { font-size: 13px; }
+    .hero-emoji { font-size: 56px; }
+    .category { width: 64px; }
+    .category .icon { width: 56px; height: 56px; font-size: 26px; }
+    .recipe-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .recipe-emoji { font-size: 56px; }
+    .recipe-body { padding: 12px 12px 14px; }
+    .recipe-body h3 { font-size: 14px; }
+    .recipe-body .intro { font-size: 12px; }
+    .time-badge { font-size: 11px; padding: 3px 8px; }
+    .rank-cover { aspect-ratio: 16 / 9; }
+    .rank-emoji { font-size: 56px; }
+    .footer-inner { padding: 24px 14px 20px; }
+    .detail-head h2 { font-size: 18px; }
+    .cta { font-size: 14px; padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================
+     Header
+     ====================== -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">🍳</span>
+      <span>わたしのレシピ帳</span>
+    </a>
+    <div class="search-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" placeholder="食材・料理名で探す…" aria-label="レシピ検索">
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="保存したレシピ">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        <span class="badge" id="savedCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================
+     Hero Banner
+     ====================== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">✨ 今週のおすすめ</div>
+      <h1>今日は、何つくろう？</h1>
+      <p>かんたんに作れて、家族にも好評な定番レシピを6つ集めました。</p>
+    </div>
+    <div class="hero-emoji">🍽️</div>
+  </div>
+</section>
+
+<!-- ======================
+     Categories
+     ====================== -->
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title"><span class="deco"></span>カテゴリから探す</h2>
+  </div>
+  <div class="categories" id="categories">
+    <button class="category active" data-tag="all">
+      <div class="icon">🍱</div><div class="label">すべて</div>
+    </button>
+    <button class="category" data-tag="和食">
+      <div class="icon">🍙</div><div class="label">和食</div>
+    </button>
+    <button class="category" data-tag="洋食">
+      <div class="icon">🍛</div><div class="label">洋食</div>
+    </button>
+    <button class="category" data-tag="ご飯もの">
+      <div class="icon">🍚</div><div class="label">ご飯もの</div>
+    </button>
+    <button class="category" data-tag="麺">
+      <div class="icon">🍝</div><div class="label">麺類</div>
+    </button>
+    <button class="category" data-tag="主菜">
+      <div class="icon">🍖</div><div class="label">主菜</div>
+    </button>
+    <button class="category" data-tag="時短">
+      <div class="icon">⚡</div><div class="label">時短</div>
+    </button>
+    <button class="category" data-tag="週末">
+      <div class="icon">🎉</div><div class="label">週末</div>
+    </button>
+  </div>
+</section>
+
+<!-- ======================
+     Ranking TOP 3
+     ====================== -->
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title"><span class="deco"></span>今週の人気レシピ TOP 3</h2>
+    <span class="section-sub">つくれぽ数・評価で選出</span>
+  </div>
+  <div class="ranking">
+    <a class="rank-card" href="#recipe-1">
+      <div class="rank-cover" style="background: linear-gradient(135deg, #fdb771 0%, #e8591e 100%);">
+        <div class="rank-badge n1">1</div>
+        <div class="rank-emoji">🍛</div>
+      </div>
+      <div class="rank-body">
+        <h3>基本のカレーライス</h3>
+        <div class="rank-meta">
+          <span><span class="star">★</span> 4.8</span>
+          <span>つくれぽ 1,247</span>
+        </div>
+      </div>
+    </a>
+    <a class="rank-card" href="#recipe-2">
+      <div class="rank-cover" style="background: linear-gradient(135deg, #ffd96b 0%, #d89221 100%);">
+        <div class="rank-badge n2">2</div>
+        <div class="rank-emoji">🥚</div>
+      </div>
+      <div class="rank-body">
+        <h3>ふわとろ親子丼</h3>
+        <div class="rank-meta">
+          <span><span class="star">★</span> 4.7</span>
+          <span>つくれぽ 892</span>
+        </div>
+      </div>
+    </a>
+    <a class="rank-card" href="#recipe-6">
+      <div class="rank-cover" style="background: linear-gradient(135deg, #f5c27d 0%, #a87339 100%);">
+        <div class="rank-badge n3">3</div>
+        <div class="rank-emoji">🐖</div>
+      </div>
+      <div class="rank-body">
+        <h3>定番の豚の生姜焼き</h3>
+        <div class="rank-meta">
+          <span><span class="star">★</span> 4.6</span>
+          <span>つくれぽ 758</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ======================
+     All Recipes
+     ====================== -->
+<section class="section" style="padding-bottom: 20px;">
+  <div class="section-head">
+    <h2 class="section-title"><span class="deco"></span>レシピ一覧</h2>
+    <span class="section-sub" id="resultCount">6件のレシピ</span>
+  </div>
+
+  <div class="filters" id="filters">
+    <button data-tag="all" class="active">すべて</button>
+    <button data-tag="和食">和食</button>
+    <button data-tag="洋食">洋食</button>
+    <button data-tag="ご飯もの">ご飯もの</button>
+    <button data-tag="麺">麺類</button>
+    <button data-tag="主菜">主菜</button>
+    <button data-tag="時短">時短</button>
+    <button data-tag="週末">週末</button>
+  </div>
+
+  <div class="recipe-grid" id="recipeGrid">
+
+    <!-- 01 -->
+    <article class="recipe-card" id="recipe-1"
+             data-tags="洋食,主菜,ご飯もの"
+             data-search="カレー 洋食 主菜 ご飯もの 牛肉 豚肉 玉ねぎ にんじん じゃがいも ルウ">
+      <div class="recipe-cover" style="background: linear-gradient(135deg, #fdb771 0%, #e8591e 100%);">
+        <div class="time-badge">⏱ 40分</div>
+        <div class="tag-badge hit">人気</div>
+        <button class="heart-btn" aria-label="保存">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        <div class="recipe-emoji">🍛</div>
+      </div>
+      <div class="recipe-body">
+        <h3>基本のカレーライス</h3>
+        <p class="intro">具を多めに煮込みは短めに。平日夜にも作れる、家のカレー。</p>
+        <div class="recipe-meta">
+          <div class="rating"><span class="star">★</span> 4.8</div>
+          <div class="tsukurepo">つくれぽ 1,247</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="recipe-card" id="recipe-2"
+             data-tags="和食,ご飯もの,時短"
+             data-search="親子丼 和食 ご飯もの 鶏肉 卵 玉ねぎ だし 時短">
+      <div class="recipe-cover" style="background: linear-gradient(135deg, #ffd96b 0%, #d89221 100%);">
+        <div class="time-badge">⏱ 15分</div>
+        <div class="tag-badge easy">かんたん</div>
+        <button class="heart-btn" aria-label="保存">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        <div class="recipe-emoji">🥚</div>
+      </div>
+      <div class="recipe-body">
+        <h3>ふわとろ親子丼</h3>
+        <p class="intro">だしの香る割り下でふわっと仕上げる、疲れた夜のひと椀。</p>
+        <div class="recipe-meta">
+          <div class="rating"><span class="star">★</span> 4.7</div>
+          <div class="tsukurepo">つくれぽ 892</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="recipe-card" id="recipe-3"
+             data-tags="洋食,麺"
+             data-search="ナポリタン 洋食 麺 パスタ スパゲッティ ケチャップ ウインナー ピーマン">
+      <div class="recipe-cover" style="background: linear-gradient(135deg, #ff9375 0%, #c94a3b 100%);">
+        <div class="time-badge">⏱ 20分</div>
+        <button class="heart-btn" aria-label="保存">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        <div class="recipe-emoji">🍝</div>
+      </div>
+      <div class="recipe-body">
+        <h3>喫茶店のナポリタン</h3>
+        <p class="intro">ケチャップの甘酸っぱさ、もちっと麺、粉チーズをたっぷりと。</p>
+        <div class="recipe-meta">
+          <div class="rating"><span class="star">★</span> 4.5</div>
+          <div class="tsukurepo">つくれぽ 514</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="recipe-card" id="recipe-4"
+             data-tags="和食,主菜"
+             data-search="肉じゃが 和食 主菜 牛肉 豚肉 じゃがいも 玉ねぎ しらたき">
+      <div class="recipe-cover" style="background: linear-gradient(135deg, #e8b87a 0%, #a67339 100%);">
+        <div class="time-badge">⏱ 35分</div>
+        <button class="heart-btn" aria-label="保存">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        <div class="recipe-emoji">🥔</div>
+      </div>
+      <div class="recipe-body">
+        <h3>おばあちゃんの肉じゃが</h3>
+        <p class="intro">特別なことはしない、だけどじっくり煮含めた美味しさ。</p>
+        <div class="recipe-meta">
+          <div class="rating"><span class="star">★</span> 4.6</div>
+          <div class="tsukurepo">つくれぽ 623</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="recipe-card" id="recipe-5"
+             data-tags="主菜,週末"
+             data-search="お好み焼き 粉もの 主菜 キャベツ 豚バラ 薄力粉 山芋 週末">
+      <div class="recipe-cover" style="background: linear-gradient(135deg, #d9a367 0%, #7d4a1f 100%);">
+        <div class="time-badge">⏱ 30分</div>
+        <div class="tag-badge">週末</div>
+        <button class="heart-btn" aria-label="保存">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        <div class="recipe-emoji">🥞</div>
+      </div>
+      <div class="recipe-body">
+        <h3>週末のお好み焼き</h3>
+        <p class="intro">ふわっと、もちっと。ホットプレートを囲んで、話しながら。</p>
+        <div class="recipe-meta">
+          <div class="rating"><span class="star">★</span> 4.4</div>
+          <div class="tsukurepo">つくれぽ 401</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="recipe-card" id="recipe-6"
+             data-tags="和食,主菜,時短"
+             data-search="生姜焼き 和食 主菜 豚ロース 玉ねぎ 生姜 しょうが 時短">
+      <div class="recipe-cover" style="background: linear-gradient(135deg, #ecc487 0%, #b07a32 100%);">
+        <div class="time-badge">⏱ 15分</div>
+        <div class="tag-badge easy">かんたん</div>
+        <button class="heart-btn" aria-label="保存">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        <div class="recipe-emoji">🐖</div>
+      </div>
+      <div class="recipe-body">
+        <h3>定番の豚の生姜焼き</h3>
+        <p class="intro">玉ねぎたっぷり、たれに絡めて。ご飯が止まらない、あの味。</p>
+        <div class="recipe-meta">
+          <div class="rating"><span class="star">★</span> 4.6</div>
+          <div class="tsukurepo">つくれぽ 758</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="empty" id="empty">
+      <div class="big">🍽️</div>
+      <h3>レシピが見つかりません</h3>
+      <p>別のキーワードやカテゴリで探してみてください</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================
+     Footer
+     ====================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <h4>🍳 わたしのレシピ帳について</h4>
+        <p>家で繰り返し作りたくなる定番レシピを集めた小さなレシピ帳。和食も洋食も、気取らずに、ちゃんと美味しい6品。</p>
+      </div>
+      <div>
+        <h4>収録レシピ</h4>
+        <ul>
+          <li>和食 3品</li>
+          <li>洋食 2品</li>
+          <li>粉もの 1品</li>
+        </ul>
+      </div>
+      <div>
+        <h4>このサイトについて</h4>
+        <ul>
+          <li>Hosted on Vercel</li>
+          <li>Built as a single HTML file</li>
+          <li>Deployed via GitHub</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 わたしのレシピ帳</div>
+      <div>Made with ❤️ in Tokyo</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Detail template (will be inserted dynamically) -->
+<template id="detailTemplate">
+  <div class="detail">
+    <div class="detail-inner">
+      <div class="detail-content"></div>
+    </div>
+  </div>
+</template>
+
+<script>
+  /* ==========================================
+     Data: recipes
+     ========================================== */
+  const recipes = {
+    'recipe-1': {
+      title: '基本のカレーライス',
+      rating: 4.8,
+      tsukurepo: 1247,
+      time: 40,
+      baseServings: 4,
+      ingredients: [
+        { name: '牛肉または豚肉', qty: 300, unit: 'g' },
+        { name: '玉ねぎ', qty: 2, unit: '個' },
+        { name: 'にんじん', qty: 1, unit: '本' },
+        { name: 'じゃがいも', qty: 2, unit: '個' },
+        { name: 'カレールウ', qty: 1, unit: '箱' },
+        { name: '水', qty: 800, unit: 'ml' },
+        { name: 'サラダ油', qty: '大さじ1', unit: '' }
+      ],
+      steps: [
+        '野菜と肉を食べやすい大きさに切る。玉ねぎは繊維に沿って薄めに。',
+        '鍋に油を熱し、肉 → 玉ねぎ → にんじん・じゃがいもの順に中火で炒める。',
+        '水を加え、沸騰したらアクをていねいに取り、15分ほど煮込む。',
+        '火を止めてルウを溶かし、弱火で10分、とろみがつくまで静かに煮込む。',
+        '炊きたてのご飯にかけ、福神漬けを添えて完成。'
+      ],
+      memo: 'ルウを入れるときは必ず火を止める。溶けムラを防ぐコツです。'
+    },
+    'recipe-2': {
+      title: 'ふわとろ親子丼',
+      rating: 4.7,
+      tsukurepo: 892,
+      time: 15,
+      baseServings: 1,
+      ingredients: [
+        { name: '鶏もも肉', qty: 100, unit: 'g' },
+        { name: '玉ねぎ', qty: '1/4', unit: '個' },
+        { name: '卵', qty: 2, unit: '個' },
+        { name: 'ご飯', qty: '茶碗1杯', unit: '' },
+        { name: 'だし汁', qty: 80, unit: 'ml' },
+        { name: 'しょうゆ', qty: '大さじ1', unit: '' },
+        { name: 'みりん', qty: '大さじ1', unit: '' },
+        { name: '砂糖', qty: '小さじ1', unit: '' },
+        { name: '三つ葉', qty: '適量', unit: '' }
+      ],
+      steps: [
+        '鶏肉を一口大、玉ねぎを薄切りにする。',
+        '小鍋にだし汁・しょうゆ・みりん・砂糖を入れて煮立てる。',
+        '玉ねぎを入れ、しんなりしたら鶏肉を加えて火を通す。',
+        '溶き卵の 2/3 を回し入れ、半熟になったら残りも流し入れる。',
+        '蓋をして10秒蒸らし、ご飯の上にのせ三つ葉を散らして完成。'
+      ],
+      memo: '卵は2回に分けて。最後の1/3が「ふわとろ」の要です。'
+    },
+    'recipe-3': {
+      title: '喫茶店のナポリタン',
+      rating: 4.5,
+      tsukurepo: 514,
+      time: 20,
+      baseServings: 1,
+      ingredients: [
+        { name: 'スパゲッティ（1.8mm）', qty: 100, unit: 'g' },
+        { name: 'ウインナー', qty: 3, unit: '本' },
+        { name: 'ピーマン', qty: 1, unit: '個' },
+        { name: '玉ねぎ', qty: '1/4', unit: '個' },
+        { name: 'マッシュルーム', qty: 2, unit: '個' },
+        { name: 'ケチャップ', qty: '大さじ4', unit: '' },
+        { name: 'バター', qty: 10, unit: 'g' },
+        { name: '牛乳', qty: '大さじ1', unit: '' },
+        { name: '粉チーズ', qty: '適量', unit: '' }
+      ],
+      steps: [
+        'スパゲッティを袋の表示より1分長めに茹でる。もちっと感の鍵。',
+        'ウインナーは斜め切り、玉ねぎとピーマンは細切りにする。',
+        'フライパンにバターを溶かし、具材を中火で炒める。',
+        'ケチャップを加えて1分ほど炒めて酸味を飛ばす。',
+        '麺と牛乳を加えてよく和え、塩こしょうで味を調える。',
+        '皿に盛り、粉チーズをたっぷりかけて食卓へ。'
+      ],
+      memo: 'ケチャップは先に炒めて酸味を飛ばす！それが喫茶店の味の秘密。'
+    },
+    'recipe-4': {
+      title: 'おばあちゃんの肉じゃが',
+      rating: 4.6,
+      tsukurepo: 623,
+      time: 35,
+      baseServings: 3,
+      ingredients: [
+        { name: '牛切り落とし肉', qty: 200, unit: 'g' },
+        { name: 'じゃがいも', qty: 3, unit: '個' },
+        { name: '玉ねぎ', qty: 1, unit: '個' },
+        { name: 'にんじん', qty: '1/2', unit: '本' },
+        { name: 'しらたき', qty: 100, unit: 'g' },
+        { name: 'だし汁', qty: 300, unit: 'ml' },
+        { name: 'しょうゆ・みりん・酒', qty: '各大さじ2', unit: '' },
+        { name: '砂糖', qty: '大さじ1', unit: '' }
+      ],
+      steps: [
+        'じゃがいもを一口大、にんじんは乱切り、玉ねぎはくし切りにする。',
+        '鍋に油を熱し、牛肉をさっと炒めて色が変わったら野菜も加える。',
+        'だし汁・調味料を加え、沸騰したらアクを取る。',
+        '落としぶたをして弱めの中火で20分。じゃがいもに竹串がすっと通るまで。',
+        '火を止めて10分おき、味を含ませてから器に盛る。'
+      ],
+      memo: '冷める過程で味が染みる。食べる10分前に仕上げて休ませるのがコツ。'
+    },
+    'recipe-5': {
+      title: '週末のお好み焼き',
+      rating: 4.4,
+      tsukurepo: 401,
+      time: 30,
+      baseServings: 2,
+      ingredients: [
+        { name: 'キャベツ（みじん切り）', qty: 250, unit: 'g' },
+        { name: '豚バラ薄切り', qty: 150, unit: 'g' },
+        { name: '薄力粉', qty: 100, unit: 'g' },
+        { name: '山芋すりおろし', qty: 50, unit: 'g' },
+        { name: '卵', qty: 2, unit: '個' },
+        { name: 'だし汁', qty: 100, unit: 'ml' },
+        { name: '天かす', qty: '大さじ3', unit: '' },
+        { name: '紅しょうが', qty: '大さじ1', unit: '' },
+        { name: 'ソース・マヨ・青のり・鰹節', qty: 'お好みで', unit: '' }
+      ],
+      steps: [
+        '薄力粉・だし汁・山芋・卵をボウルで混ぜ、冷蔵庫で10分休ませる。',
+        '生地にキャベツ・天かす・紅しょうがを加え、切るように混ぜる。',
+        'フライパンを中火で熱し、生地を丸く広げ豚バラを並べる。',
+        '4〜5分焼いてから返し、蓋をしてさらに5分、ふっくら焼き上げる。',
+        'ソース・マヨを塗り、青のり・鰹節をたっぷり。'
+      ],
+      memo: '生地は混ぜすぎない。粉が少し残るくらいがふわっとする秘訣です。'
+    },
+    'recipe-6': {
+      title: '定番の豚の生姜焼き',
+      rating: 4.6,
+      tsukurepo: 758,
+      time: 15,
+      baseServings: 2,
+      ingredients: [
+        { name: '豚ロース（生姜焼き用）', qty: 250, unit: 'g' },
+        { name: '玉ねぎ', qty: '1/2', unit: '個' },
+        { name: '生姜（すりおろし）', qty: '大さじ1', unit: '' },
+        { name: 'しょうゆ', qty: '大さじ2', unit: '' },
+        { name: 'みりん・酒', qty: '各大さじ2', unit: '' },
+        { name: '砂糖', qty: '小さじ1', unit: '' },
+        { name: '薄力粉', qty: '適量', unit: '' }
+      ],
+      steps: [
+        '豚肉の筋を切り、両面に薄く小麦粉をまぶす。',
+        '玉ねぎはくし切り、調味料は合わせておく。',
+        'フライパンに油を熱し、豚肉を両面焼く。取り出して玉ねぎを炒める。',
+        '玉ねぎがしんなりしたら豚肉を戻し、合わせ調味料を加えて絡める。',
+        'たれがとろっとしたら皿へ。千切りキャベツを添えて完成。'
+      ],
+      memo: '薄力粉がたれをまとわせる。このひと手間が美味しさの分かれ道！'
+    }
+  };
+
+  /* ==========================================
+     Servings helper
+     ========================================== */
+  function scaleQty(qty, from, to) {
+    if (typeof qty === 'number') {
+      const v = qty * (to / from);
+      return Number.isInteger(v) ? v : Math.round(v * 10) / 10;
+    }
+    return qty; // string (e.g. "大さじ1", "適量") は変えない
+  }
+
+  /* ==========================================
+     Build detail HTML
+     ========================================== */
+  function buildDetail(id, servings) {
+    const r = recipes[id];
+    const s = servings ?? r.baseServings;
+    const ingredientsHTML = r.ingredients.map(ing => {
+      const q = scaleQty(ing.qty, r.baseServings, s);
+      return `<li><span class="name">${ing.name}</span><span class="qty">${q}${ing.unit}</span></li>`;
+    }).join('');
+
+    const stepsHTML = r.steps.map((text, i) => `
+      <li><div class="step-num">${i + 1}</div><div class="step-text">${text}</div></li>
+    `).join('');
+
+    return `
+      <div class="detail-head">
+        <div>
+          <h2>${r.title}</h2>
+          <div class="detail-meta">
+            <span><span class="star">★</span> ${r.rating}</span>
+            <span>つくれぽ ${r.tsukurepo.toLocaleString()}</span>
+            <span>⏱ ${r.time}分</span>
+          </div>
+        </div>
+        <button class="close-btn" data-close aria-label="閉じる">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+        </button>
+      </div>
+      <div class="detail-grid">
+        <div>
+          <div class="section-label">
+            <h4>🛒 材料</h4>
+            <div class="servings">
+              <button data-serv="-1" ${s <= 1 ? 'disabled' : ''}>−</button>
+              <span class="num">${s}人分</span>
+              <button data-serv="+1">＋</button>
+            </div>
+          </div>
+          <ul class="ingredients">${ingredientsHTML}</ul>
+        </div>
+        <div>
+          <div class="section-label"><h4>👩‍🍳 作り方</h4></div>
+          <ol class="steps">${stepsHTML}</ol>
+          <div class="memo"><strong>💡 ポイント</strong>${r.memo}</div>
+        </div>
+        <div class="cta-row">
+          <button class="cta cta-primary" data-made>🎉 作りました！</button>
+          <button class="cta cta-secondary" data-close>とじる</button>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==========================================
+     Recipe expand / collapse
+     ========================================== */
+  const grid = document.getElementById('recipeGrid');
+  let openCard = null;
+  let openDetail = null;
+  let currentServings = {};
+
+  function closeDetail() {
+    if (!openDetail) return;
+    openDetail.classList.remove('open');
+    const d = openDetail;
+    setTimeout(() => d.remove(), 500);
+    openDetail = null;
+    openCard = null;
+  }
+
+  function openDetailFor(card) {
+    if (openCard === card) { closeDetail(); return; }
+    closeDetail();
+
+    const id = card.id;
+    currentServings[id] = currentServings[id] ?? recipes[id].baseServings;
+
+    const tpl = document.getElementById('detailTemplate');
+    const clone = tpl.content.firstElementChild.cloneNode(true);
+    clone.querySelector('.detail-content').innerHTML = buildDetail(id, currentServings[id]);
+
+    card.insertAdjacentElement('afterend', clone);
+    // force reflow then open
+    requestAnimationFrame(() => clone.classList.add('open'));
+    openDetail = clone;
+    openCard = card;
+
+    bindDetailEvents(clone, id);
+  }
+
+  function bindDetailEvents(detailEl, id) {
+    detailEl.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeDetail));
+
+    detailEl.querySelectorAll('[data-serv]').forEach(b => b.addEventListener('click', () => {
+      const delta = parseInt(b.dataset.serv, 10);
+      const next = Math.max(1, Math.min(12, (currentServings[id] ?? recipes[id].baseServings) + delta));
+      currentServings[id] = next;
+      detailEl.querySelector('.detail-content').innerHTML = buildDetail(id, next);
+      bindDetailEvents(detailEl, id);
+    }));
+
+    detailEl.querySelectorAll('.ingredients li').forEach(li => {
+      li.addEventListener('click', () => li.classList.toggle('checked'));
+    });
+
+    const made = detailEl.querySelector('[data-made]');
+    if (made) {
+      made.addEventListener('click', () => {
+        made.classList.add('done');
+        made.innerHTML = '✅ ありがとうございます！';
+        setTimeout(() => {
+          made.classList.remove('done');
+          made.innerHTML = '🎉 作りました！';
+        }, 1800);
+      });
+    }
+  }
+
+  document.querySelectorAll('.recipe-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('.heart-btn')) return;
+      openDetailFor(card);
+    });
+  });
+
+  /* ==========================================
+     Heart save (in-memory)
+     ========================================== */
+  const savedCountEl = document.getElementById('savedCount');
+  let savedCount = 0;
+  document.querySelectorAll('.heart-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const saved = btn.classList.toggle('saved');
+      savedCount += saved ? 1 : -1;
+      savedCountEl.textContent = savedCount;
+    });
+  });
+
+  /* ==========================================
+     Filter + Search + Category sync
+     ========================================== */
+  const cards = document.querySelectorAll('.recipe-card');
+  const empty = document.getElementById('empty');
+  const resultCount = document.getElementById('resultCount');
+  const filterBtns = document.querySelectorAll('#filters button');
+  const categoryBtns = document.querySelectorAll('#categories .category');
+  const searchInput = document.getElementById('searchInput');
+
+  let currentTag = 'all';
+  let currentQuery = '';
+
+  function applyFilter() {
+    closeDetail();
+    let visible = 0;
+    cards.forEach(card => {
+      const tags = card.dataset.tags.split(',');
+      const text = (card.dataset.search + ' ' + card.querySelector('h3').textContent).toLowerCase();
+      const matchTag = currentTag === 'all' || tags.includes(currentTag);
+      const matchSearch = currentQuery === '' || text.includes(currentQuery);
+      const show = matchTag && matchSearch;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    empty.classList.toggle('show', visible === 0);
+    resultCount.textContent = visible + '件のレシピ';
+  }
+
+  function setTag(tag) {
+    currentTag = tag;
+    filterBtns.forEach(b => b.classList.toggle('active', b.dataset.tag === tag));
+    categoryBtns.forEach(b => b.classList.toggle('active', b.dataset.tag === tag));
+    applyFilter();
+  }
+
+  filterBtns.forEach(b => b.addEventListener('click', () => setTag(b.dataset.tag)));
+  categoryBtns.forEach(b => b.addEventListener('click', () => setTag(b.dataset.tag)));
+
+  searchInput.addEventListener('input', e => {
+    currentQuery = e.target.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  /* ==========================================
+     Staggered reveal
+     ========================================== */
+  cards.forEach((c, i) => { c.style.animationDelay = (i * 60) + 'ms'; });
+
+  /* ==========================================
+     Smooth scroll from ranking to recipe
+     ========================================== */
+  document.querySelectorAll('.rank-card').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.style.boxShadow = '0 0 0 3px var(--primary), ' + getComputedStyle(target).boxShadow;
+        setTimeout(() => target.style.boxShadow = '', 1200);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
